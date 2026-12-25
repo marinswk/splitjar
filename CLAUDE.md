@@ -14,13 +14,6 @@ splitjar is a single-container, no-auth expense-sharing app. FastAPI + SQLite on
 - **SQLite only.** No Postgres support. WAL mode is on; `/data` is the only writable volume.
 - **Alembic migrations** live in `backend/app/alembic/versions/`. The app runs `alembic upgrade head` on startup (and in tests). If you change `models.py`, generate a new revision: `cd backend && alembic revision --autogenerate -m "describe change"`, then review and commit it.
 
-## Where things live
-
-- Backend entrypoint: `backend/app/main.py` — factory, CSP middleware, SPA fallback.
-- Formula evaluator: `backend/app/services/formula.py` — AST-walking, whitelisted tokens, no `eval`.
-- Settlement algorithm: `backend/app/services/balances.py` — greedy minimal transfers.
-- Frontend tabs: `frontend/src/pages/ExpensesTab.tsx`, `StatsTab.tsx`, `SettingsTab.tsx`.
-
 ## Testing
 
 ```bash
